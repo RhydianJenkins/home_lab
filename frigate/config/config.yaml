@@ -1,4 +1,4 @@
-version: 0.17-0
+version: 0.18-0
 
 tls:
   enabled: false
@@ -23,9 +23,18 @@ cameras:
             - detect
     motion:
       mask:
-        - 0.521,0.207,0.947,0.157,0.949,0,0.479,0
-        - 0.081,0.802,0,0.942,0,0.56
-        - 0,0.092,0.288,0.094,0.287,0.059,0,0.054
+        motion_mask_1:
+          friendly_name: Motion Mask 1
+          enabled: true
+          coordinates: 0.521,0.207,0.947,0.157,0.949,0,0.479,0
+        motion_mask_2:
+          friendly_name: Motion Mask 2
+          enabled: true
+          coordinates: 0.081,0.802,0,0.942,0,0.56
+        motion_mask_3:
+          friendly_name: Motion Mask 3
+          enabled: true
+          coordinates: 0,0.092,0.288,0.094,0.287,0.059,0,0.054
   front:
     ffmpeg:
       inputs:
@@ -35,8 +44,14 @@ cameras:
     motion:
       mask:
 
-        - 1,0.525,0.961,0.536,0.909,1,1,1
-        - 0,0.091,0.288,0.092,0.287,0.057,0.001,0.059
+        motion_mask_1:
+          friendly_name: Motion Mask 1
+          enabled: true
+          coordinates: 1,0.525,0.961,0.536,0.909,1,1,1
+        motion_mask_2:
+          friendly_name: Motion Mask 2
+          enabled: true
+          coordinates: 0,0.091,0.288,0.092,0.287,0.057,0.001,0.059
 record:
   enabled: true
   alerts:
