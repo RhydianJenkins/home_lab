@@ -165,7 +165,7 @@ services:
   healthlog:
     image: ghcr.io/mbombeck/healthlog:latest
     pull_policy: always
-    container_name: healthlog-app
+    container_name: healthlog
     security_opt:
       - no-new-privileges:true
     ports:
