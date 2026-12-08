@@ -161,3 +161,45 @@ services:
     volumes:
       - ./gluetun:/gluetun
     env_file: .env
+
+  healthlog:
+    image: ghcr.io/mbombeck/healthlog:latest
+    pull_policy: always
+    container_name: healthlog
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: "postgresql://healthlog:${POSTGRES_PASSWORD}@healthlog-db:5432/healthlog?schema=public&connection_limit=20&pool_timeout=20"
+      NODE_ENV: production
+      ENCRYPTION_KEY: "${ENCRYPTION_KEY}"
+      API_TOKEN_HMAC_KEY: "${API_TOKEN_HMAC_KEY}"
+      NEXT_PUBLIC_APP_URL: "${NEXT_PUBLIC_APP_URL:-http://localhost:3000}"
+      APP_URL: "${APP_URL:-http://localhost:3000}"
+      HEALTHLOG_PROCESS_TYPE: all
+      SESSION_COOKIE_SECURE: "${SESSION_COOKIE_SECURE:-}"
+    restart: unless-stopped
+    volumes:
+      - ./healthlog/backups:/var/lib/healthlog/backups
+    depends_on:
+      healthlog-db:
+        condition: service_healthy
+
+  healthlog-db:
+    image: postgres:18.6-alpine
+    container_name: healthlog-db
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      POSTGRES_USER: healthlog
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+      POSTGRES_DB: healthlog
+    volumes:
+      - ./healthlog/postgresql:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U healthlog"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
